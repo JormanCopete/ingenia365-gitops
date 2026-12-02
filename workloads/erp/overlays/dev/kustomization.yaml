@@ -66,13 +66,13 @@ configMapGenerator:
 # vieja hasta que alguien hacia rollout restart. Tres veces en produccion.
 images:
   - name: ghcr.io/jormancopete/ingenia365erp/api
-    digest: sha256:7139192b1d37208700e94db190e39494552019f3e58d6eab9bd3b8a47388a5c5
+    digest: sha256:9c8de6fc3e251f74e31a89677653b52b4464eec18826e58b8bb97f0939deabee
   - name: ghcr.io/jormancopete/ingenia365erp/web
-    digest: sha256:e52b1620be74535c0b5d8cbba7dcc69d2b33c04d19397c367536268da56cd6f1
+    digest: sha256:05dc19878ab9c01d0bed0a5491290a637aa7a73a69957ac51b687fbe896cff68
   # Sidecar de credenciales (feature 011). El primer digest es el de develop
   # af84c24; desde ahi lo reescribe el CI como los demas.
   - name: ghcr.io/jormancopete/ingenia365erp/credential-helper
-    digest: sha256:3a960f4b193c44de5f381de19e110b72228b37eb98daeebc0091524efe347fd7
+    digest: sha256:879340ea0988c7c2852470daa2aec5c8fadd56bd64e449767999eb471969c3d1
 patches:
   # Recursos reducidos: DEV y QA comparten un nodo con la observabilidad.
   - target: {kind: Deployment, name: erp-api}
