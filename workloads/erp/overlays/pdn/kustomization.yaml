@@ -105,15 +105,15 @@ configMapGenerator:
 # en Argo CD, y el digest en el commit es lo que se aprueba.
 images:
   - name: ghcr.io/jormancopete/ingenia365erp/api
-    digest: sha256:b25ad2f3f8a7f54e798db790d0858fa75061bc270109611f4f934c9cca6e12b8
+    digest: sha256:5d814dbc4c263bbee16c5f27e17f32bc21dfee2a0cce677e0e52bf2d7e8116f9
   - name: ghcr.io/jormancopete/ingenia365erp/web
-    digest: sha256:c3ebdbce3da4fecd5f2c7425f325f3767d53d880e5e9c526aab7ca27ce754c20
+    digest: sha256:3e91dcd52a34394c9fd717d05aaeff66f247f0353187892734704a6b6fbde2a7
   - name: ghcr.io/jormancopete/ingenia365erp/migrator
-    digest: sha256:6eb5d0815c905afe2070de99e0b0acee205d947ac4b970b2e9e1d27a7cd76c90
+    digest: sha256:78691beedbf0036a76d5b404557ebc28857acaa714b4f6c4243a9683a3df7f92
   # Sidecar de credenciales (feature 011). Digest de partida el de develop; el CI
   # de release lo reemplaza como a los demas.
   - name: ghcr.io/jormancopete/ingenia365erp/credential-helper
-    digest: sha256:236d0ab48bb2558fdaf82a480ef5a0217861a6e23198fb0195f8c44dd9048dde
+    digest: sha256:3a269fef55eaa7f712f4b1eeb9321120a6de69261d637eeec86de4c396cffb69
 patches:
   # Dos replicas de API y Web: un pod puede morir sin cortar el servicio.
   # (La Web no tiene circuitos Blazor Server, asi que no necesita afinidad.)
