@@ -53,7 +53,14 @@ spec:
     # excedente de la API pide 2112Mi mas (API + sidecar) durante el relevo.
     # 12800Mi desde el 2026-11-12: RabbitMQ (feature 023) suma 512Mi de limite y
     # 256Mi de request; se conserva el margen del relevo de la API.
-    limits.memory: 12800Mi
+    # 14336Mi (14Gi) desde el 2026-12-03: el respaldo diario de Mongo (CronJob
+    # mongo-respaldo-diario, 07:15 UTC) pide 1Gi de limite para el volcado. El
+    # 03/12 coincidio con un relevo de la API (10240Mi + 2112Mi = 12352Mi usados) y
+    # la cuota rechazo el pod durante 1 hora ("exceeded quota ... limits.memory"):
+    # el Job vencio por activeDeadlineSeconds sin que el pod llegara a existir y
+    # no hubo respaldo ese dia. 12352Mi + 1024Mi = 13376Mi no cabia en 12800Mi.
+    # Sigue siendo un tope, no una reserva: Kubernetes programa por REQUESTS.
+    limits.memory: 14336Mi
     persistentvolumeclaims: "10"
 ---
 # Todo contenedor que no declare un recurso recibe el valor de aqui: un pod mal
