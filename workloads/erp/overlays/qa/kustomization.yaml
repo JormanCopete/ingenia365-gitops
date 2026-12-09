@@ -92,13 +92,13 @@ configMapGenerator:
 # vieja hasta que alguien hacia rollout restart. Tres veces en produccion.
 images:
   - name: ghcr.io/jormancopete/ingenia365erp/api
-    digest: sha256:df7603a5a4ce0de6230a2061ca03719f0bad18d1ac14965fa31bec975f448a20
+    digest: sha256:9650600c874c3300c0db3b16dfd3a9be84ff089e93f90d878ca6342297db6bb7
   - name: ghcr.io/jormancopete/ingenia365erp/web
-    digest: sha256:09ed7ec0cc964b32628e57aa0846219e36fefac5f9affccdca9ba882a7da123a
+    digest: sha256:a3587fc12e9faa2702a2f1e9a5263a9ecba9bb08dd45e743a9626997f3c54b91
   # Sidecar de credenciales (feature 011). El primer digest es el de develop
   # af84c24; desde ahi lo reescribe el CI como los demas.
   - name: ghcr.io/jormancopete/ingenia365erp/credential-helper
-    digest: sha256:12d0399ab1b0fbfb322b3e0ba386779339c952e88cb871e8f78d7011e507f1c1
+    digest: sha256:c6faf204786abe39052da1f2fcd81b27b361e8e32006de26054a6bd30de02be1
 patches:
   - target: {kind: StatefulSet, name: erp-mongo}
     patch: |-
