@@ -141,6 +141,25 @@ patches:
                 resources:
                   limits:
                     memory: 2Gi
+  # Feature 033 del ERP (integraciones de entrada): llave ES256 con que la API
+  # firma los tokens de /api/integraciones/v1/token. Sin ella, en produccion el
+  # token responde 503. Secret erp-integraciones (clave llavePrivada, PEM),
+  # creado en el nodo el 2026-12-09; nunca en este repositorio.
+  - target: {kind: Deployment, name: erp-api}
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: erp-api
+      spec:
+        template:
+          spec:
+            containers:
+              - name: api
+                env:
+                  - name: Integraciones__LlavePrivada
+                    valueFrom:
+                      secretKeyRef: {name: erp-integraciones, key: llavePrivada, optional: true}
   - target: {kind: Deployment, name: erp-web}
     patch: |-
       - op: replace
