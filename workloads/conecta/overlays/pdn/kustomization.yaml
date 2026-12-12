@@ -26,17 +26,17 @@ configMapGenerator:
       - Email__Smtp__Port=587
       - Email__Smtp__Security=StartTls
       - Email__Smtp__From=noresponder.ingenia365erp@notifica365.com
-# Imágenes por DIGEST. Producción NO las recibe del CI: se fijan a mano. Estos son los de la versión v0.1.10
-# (workflow Release, firmadas con cosign y con SBOM; develop 194eac1). Revertir el commit vuelve a la anterior.
+# Imágenes por DIGEST. Producción NO las recibe del CI: se fijan a mano. Estos son los de la versión v0.1.11
+# (workflow Release, firmadas con cosign y con SBOM; develop 8943ddb). Revertir el commit vuelve a la anterior.
 images:
   - name: ghcr.io/jormancopete/conecta-api
-    digest: sha256:664d3e240aa9b6028662a7c01f6395b0d664b045ec43b00f23da55daec706607
+    digest: sha256:2192d3e2114ddf931910361ea88e235f5cab4edb9076fcce5c642f1f619942ac
   - name: ghcr.io/jormancopete/conecta-workers
-    digest: sha256:89387505d7b6322bd513743a59d8dee981d94684c496819d830b1c88e53ab59f
+    digest: sha256:4eb144b6827d457078eb8390d0001a5fbdad7bd85cf5b94d6fa68aa0d90be4de
   - name: ghcr.io/jormancopete/conecta-dashboard
-    digest: sha256:00bcdb84a1e6054ffbd64f93c151ddf208ca8e4c8c2b78b71002b03b59af2c31
+    digest: sha256:0ad549276d73840aef01c30aadde1be09cb27d1be637c50531892341aaaa31b0
   - name: ghcr.io/jormancopete/conecta-migrator
-    digest: sha256:ff79ed8bf127bb809648ad2baec5014197df5b9d3a82919a7d66e45d1b909ab8
+    digest: sha256:aef12d2e5c6cb3e17e7c0ca791c83faece1b66fd0d4d6629240a99c9280ed4b1
 patches:
   # Discos que sobreviven al borrado del PVC: la custodia y las claves no se pueden perder por un error de Argo.
   - target: { kind: StatefulSet, name: conecta-silo }
