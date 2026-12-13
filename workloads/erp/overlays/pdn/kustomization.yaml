@@ -38,6 +38,11 @@ configMapGenerator:
       - ElectronicInvoicing__Channels__CONECTA_PRUEBAS__ConectaAceptaNumeroDelErp=true
       - ElectronicInvoicing__Channels__CONECTA__Endpoints__PDN=https://conecta.ingenia365.com
       - ElectronicInvoicing__Channels__CONECTA__ConectaAceptaNumeroDelErp=true
+      # 2026-12-13 (PR ERP #490): con validado-al-decidir, el canal espera en linea la
+      # decision de Conecta hasta 15 s consultando cada 200 ms (antes 8 s / 500 ms);
+      # Factible+DIAN responde en 2,4-5 s, asi la mayoria sale validada sin reconsulta.
+      - ElectronicInvoicing__Channels__CONECTA__SyncWaitSeconds=15
+      - ElectronicInvoicing__Channels__CONECTA__PollIntervalMs=200
       - ASPNETCORE_ENVIRONMENT=Production
       - Database__AutoMigrate=false
       - Database__Seed__RunParametricSeed=true
