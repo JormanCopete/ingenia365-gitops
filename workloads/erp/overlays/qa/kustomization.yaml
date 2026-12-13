@@ -27,11 +27,13 @@ configMapGenerator:
     literals:
       # Feature 028: extremo de IngenIA Conecta QA para el modo de pruebas (la
       # vigencia guarda la clave QA, nunca la URL). El canal CONECTA no existe aqui.
-      # Prueba T052 (2026-11-28): la cooperativa de prueba de QA emite por el
-      # tenant de COOFLOPAL en habilitacion de Conecta PDN (servicio PDN), para no
-      # cambiar de canal a COOFLOPAL en produccion. La compuerta D1 va encendida.
+      # Prueba T052 (2026-11-28): la cooperativa de prueba de QA emitio por el
+      # tenant de COOFLOPAL en habilitacion de Conecta PDN (servicio PDN). Desde el
+      # 2026-11-30 ese tenant esta en PRODUCCION y Conecta emite con el ambiente del
+      # tenant: el servicio PDN se quita (2026-12-13) para que QA nunca llegue a
+      # Conecta PDN. Una vigencia con clave PDN responde "servicio no habilitado".
+      # La compuerta D1 va encendida.
       - ElectronicInvoicing__Channels__CONECTA_PRUEBAS__Endpoints__QA=https://conecta-qa.ingenia365.com
-      - ElectronicInvoicing__Channels__CONECTA_PRUEBAS__Endpoints__PDN=https://conecta.ingenia365.com
       - ElectronicInvoicing__Channels__CONECTA_PRUEBAS__ConectaAceptaNumeroDelErp=true
       - ASPNETCORE_ENVIRONMENT=QA
       - Database__AutoMigrate=true
