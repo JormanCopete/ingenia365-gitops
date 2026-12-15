@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: canal-qa
+  namespace: argocd
+  finalizers: [resources-finalizer.argocd.argoproj.io]
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:JormanCopete/ingenia365-gitops.git
+    targetRevision: main
+    path: workloads/canal/overlays/qa
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: erp-qa
+  syncPolicy:
+    # Como erp-qa: automatico y sin selfHeal.
+    automated: { prune: true, selfHeal: false }
+    syncOptions: [CreateNamespace=false, ServerSideApply=true]

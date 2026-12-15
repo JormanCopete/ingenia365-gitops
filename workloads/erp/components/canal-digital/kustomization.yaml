@@ -1,0 +1,9 @@
+# Canal digital del asociado (feature 021 del ERP): las llaves con que la API y el canal se reconocen.
+# Requiere el Secret erp-canal-servicio: canal-publica.pem (verifica al canal) y erp-privada.pem (firma
+# hacia el canal). La URL interna va en el ConfigMap del overlay (CanalServicio__UrlInterna).
+# optional: true -> sin el Secret la API arranca igual y el canal queda sin configurar.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - path: api.yaml
+    target: { kind: Deployment, name: erp-api }

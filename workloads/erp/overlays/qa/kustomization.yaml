@@ -19,6 +19,9 @@ components:
   # Feature 028 del ERP: credenciales de facturacion electronica (Secret
   # erp-fe-credenciales, opcional) para el canal IngenIA Conecta.
   - ../../components/facturacion-electronica
+  # Feature 021 del ERP: canal digital del asociado (workloads/canal). Requiere el
+  # Secret erp-canal-servicio (ver la cabecera del componente).
+  - ../../components/canal-digital
 # QA: se auto-migra (para probar que las migraciones aplican limpio) y lleva
 # datos demo para certificacion funcional. Es el ensayo general de produccion.
 configMapGenerator:
@@ -36,6 +39,8 @@ configMapGenerator:
       - ElectronicInvoicing__Channels__CONECTA_PRUEBAS__Endpoints__QA=https://conecta-qa.ingenia365.com
       - ElectronicInvoicing__Channels__CONECTA_PRUEBAS__ConectaAceptaNumeroDelErp=true
       - ASPNETCORE_ENVIRONMENT=QA
+      # Feature 021: el canal digital, por dentro del cluster.
+      - CanalServicio__UrlInterna=http://canal:8080
       - Database__AutoMigrate=true
       - Database__Seed__RunParametricSeed=true
       - Database__Seed__RunTestSeed=true
@@ -114,9 +119,10 @@ patches:
   # Sin Host() el sintoma es que uno de los dos ambientes sirve al otro.
   - target: {group: traefik.io, version: v1alpha1, kind: IngressRoute, name: erp}
     patch: |-
+      # /api/canal (API de servicio del canal digital) solo se alcanza por dentro.
       - op: replace
         path: /spec/routes/0/match
-        value: Host(`app-qa.ingenia365.com`) && (PathPrefix(`/api`) || PathPrefix(`/health`) || PathPrefix(`/hubs`) || PathPrefix(`/swagger`))
+        value: Host(`app-qa.ingenia365.com`) && ((PathPrefix(`/api`) && !PathPrefix(`/api/canal`)) || PathPrefix(`/health`) || PathPrefix(`/hubs`) || PathPrefix(`/swagger`))
       - op: replace
         path: /spec/routes/1/match
         value: Host(`app-qa.ingenia365.com`) && PathPrefix(`/`)

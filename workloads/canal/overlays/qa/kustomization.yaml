@@ -1,0 +1,35 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: erp-qa
+resources:
+  - ../../base
+configMapGenerator:
+  - name: canal-config
+    literals:
+      - CANAL_HOST_PUBLICO=asociados-qa.ingenia365.com
+      - CANAL_ERP_URL=http://erp-api
+      - CANAL_LLAVE_KID=qa1
+      - CANAL_KEK_ACTIVA=1
+      # Adaptador real; las credenciales del sitio (las de PRUEBAS) se digitan en el ERP.
+      - CANAL_PASARELA=placetopay
+      - CANAL_NIVEL_LOG=info
+      - CANAL_SMTP_HOST=mail.notifica365.com
+      - CANAL_SMTP_PUERTO=587
+      - CANAL_SMTP_REMITENTE=noresponder.ingenia365erp@notifica365.com
+# El digest lo escribe el CI del canal (.github/workflows/canal.yml) desde develop. El primero es el de
+# la rama del PR 523 del ERP, publicado a mano.
+images:
+  - name: ghcr.io/jormancopete/ingenia365erp/canal
+    digest: sha256:e7d55866dfb018adef7c7576a67ab4078f54564036f8944f3e12a74d2e0e584a
+patches:
+  # Un solo nodo compartido: una replica basta en QA.
+  - target: { kind: Deployment, name: canal }
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+  - target: { group: traefik.io, version: v1alpha1, kind: IngressRoute, name: canal }
+    patch: |-
+      - op: replace
+        path: /spec/routes/0/match
+        value: Host(`asociados-qa.ingenia365.com`) && !PathPrefix(`/internal`)

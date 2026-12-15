@@ -1,0 +1,11 @@
+# Canal digital del asociado (feature 021 del ERP): un sistema satelite, con su base propia.
+# Receta y Secrets: docs/operaciones/canal-digital-despliegue.md del repositorio de la aplicacion.
+# Secrets que el namespace debe tener ANTES: canal-base (url), canal-llaves (canal-privada.pem,
+# erp-publica.pem), canal-kek (v1), erp-smtp y ghcr-pull.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yaml
+  - service.yaml
+  - ingressroute.yaml
+  - networkpolicy.yaml

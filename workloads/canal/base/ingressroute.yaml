@@ -1,0 +1,12 @@
+# El overlay pone el Host(). /internal (lo que el ERP le pide al canal) nunca se publica.
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: canal
+spec:
+  entryPoints: [web]
+  routes:
+    - kind: Rule
+      match: Host(`canal.invalid`) && !PathPrefix(`/internal`)
+      services:
+        - { name: canal, port: 8080 }

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: canal
+  labels: { app.kubernetes.io/name: canal }
+spec:
+  selector: { app.kubernetes.io/name: canal }
+  ports:
+    - { name: http, port: 8080, targetPort: http }

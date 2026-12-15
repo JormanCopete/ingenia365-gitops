@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: erp-api
+spec:
+  template:
+    spec:
+      containers:
+        - name: api
+          env:
+            - name: CanalServicio__LlavesPublicas__qa1
+              valueFrom: { secretKeyRef: { name: erp-canal-servicio, key: canal-publica.pem, optional: true } }
+            - name: CanalServicio__LlavePrivadaErp
+              valueFrom: { secretKeyRef: { name: erp-canal-servicio, key: erp-privada.pem, optional: true } }
