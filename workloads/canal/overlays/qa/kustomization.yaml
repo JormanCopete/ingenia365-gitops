@@ -20,7 +20,7 @@ configMapGenerator:
 # la rama del PR 523 del ERP, publicado a mano.
 images:
   - name: ghcr.io/jormancopete/ingenia365erp/canal
-    digest: sha256:c9d5d3fb1408f13320d3e407059203470b920af422577b8534c1acc2aa5339a0
+    digest: sha256:47c57b9b1b430884dfbce15e1c227257b19a80aaf5e4d4e688f6055af2435a97
 patches:
   # Un solo nodo compartido: una replica basta en QA.
   - target: {kind: Deployment, name: canal}
